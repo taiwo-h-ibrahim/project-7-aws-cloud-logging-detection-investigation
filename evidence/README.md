@@ -12,7 +12,7 @@ This directory records the CloudTrail investigations carried out in the AWS Clou
 
 ## Evidence
 
-The screenshots and supporting artifacts are stored in [core-cloud-detection](core-cloud-detection/).
+The screenshots and supporting artifacts for this investigation are stored directly in this directory.
 
 | Evidence | Event / activity | Result |
 |---|---|---|
