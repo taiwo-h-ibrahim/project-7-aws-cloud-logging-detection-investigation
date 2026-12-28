@@ -19,7 +19,8 @@ The screenshots and supporting artifacts for this investigation are stored direc
 | P7-E01 | IAM `ListRoles`, performed by the analyst identity | Successful, read-only management event |
 | P7-E02 | AWS Config `DescribeConfigurationRecorders`, performed by the analyst identity | Access denied |
 | P7-E03 | Formatted view of the full CloudTrail JSON for E02 | Supporting event-detail artifact |
-| P7-E04 | EC2 `DescribeInstances`, performed by the assumed test role | Successful, read-only management event |
+| P7-E04 | Review of the `AWSCloudTrail_FullAccess` policy scope | No AWS Config permission identified in the reviewed policy document |
+| P7-E05 | EC2 `DescribeInstances`, performed by the assumed test role | Successful, read-only management event |
 
 ## Investigation
 
@@ -43,7 +44,11 @@ The error message explicitly stated that no identity-based policy allowed the re
 
 The full CloudTrail event JSON for E02 was formatted into a readable investigation image because the complete error message and event fields could not conveniently fit in the console screenshot. This is a derived artifact based on the supplied CloudTrail JSON, not a direct AWS console screenshot.
 
-### P7-E04 — Successful EC2 DescribeInstances
+### P7-E04 — AWSCloudTrail_FullAccess policy scope review
+
+The corrected IAM console screenshot and policy JSON were reviewed to understand whether the `AWSCloudTrail_FullAccess` policy included the AWS Config permission denied in E02. The supplied policy document includes CloudTrail and selected supporting-service permissions, but no AWS Config action. This is consistent with the E02 denial. The conclusion is limited to the policy document reviewed; it does not establish that no other attached policy could grant the permission.
+
+### P7-E05 — Successful EC2 DescribeInstances
 
 The `HTI-P7-Test-SecurityActor` role was assumed using the session name `P7-CloudTrail-Test`. An AWS CLI `ec2 describe-instances` request succeeded and returned:
 - Instance: `P7-CloudTrail-Test-EC2`
@@ -59,15 +64,16 @@ CloudTrail Event History recorded the corresponding event:
 - Read-only: `true`
 - Error code: none recorded
 
-This demonstrates successful read-only EC2 API activity through an assumed role and confirms that the activity was recorded by CloudTrail.
+The event demonstrates successful read-only EC2 API activity through an assumed role and confirms that the activity was recorded by CloudTrail. The public evidence image retains the event record while redacting the temporary access key ID and source IP address.
 
 ## Findings so far
 
 1. CloudTrail records successful read-only management activity, demonstrated by IAM `ListRoles` and EC2 `DescribeInstances`.
 2. CloudTrail also records denied management activity, including the AWS Config authorization failure.
 3. The E02 error message identifies the absence of an identity-based allow for the requested AWS Config action.
-4. The successful EC2 test demonstrates a distinct assumed-role identity and session.
-5. Reviewing the event record alongside the CLI result provides context beyond the event name alone: identity, action, region, account, read-only status, and outcome.
+4. The reviewed `AWSCloudTrail_FullAccess` policy document does not contain an AWS Config permission that would satisfy the E02 request.
+5. The successful EC2 test demonstrates a distinct assumed-role identity and session.
+6. Reviewing the event record alongside the CLI result provides context beyond the event name alone: identity, action, region, account, read-only status, and outcome.
 
 ## Investigation direction
 
