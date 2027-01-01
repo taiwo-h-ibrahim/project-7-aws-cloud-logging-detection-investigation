@@ -1,5 +1,8 @@
-# API-Events
+# Role B CLI Test — API Event Evidence
 
-Evidence files for this section will be uploaded separately.
+This folder contains the downstream CloudTrail API events from the Role B CLI test on 1 January 2027.
 
-Do not rename or replace original evidence files without updating the evidence register.
+- `P7-RB-CLI-E02-DescribeInstances-Success-CloudTrail.webp` — successful `ec2:DescribeInstances` event.
+- `P7-RB-CLI-E03-DescribeVolumes-Denied-CloudTrail.webp` — denied `ec2:DescribeVolumes` event.
+
+Both downstream API events used the same temporary access-key ID returned by the Role B CLI `AssumeRole` operation.
