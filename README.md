@@ -96,13 +96,21 @@ project-7-aws-cloud-logging-detection-investigation/
 │   ├── README.md
 │   ├── original-project-7/
 │   │   ├── README.md
-│   │   └── P7-E01 through P7-E05 original evidence
+│   │   └── P7-E01 ... P7-E05 (five original evidence images)
 │   └── role-chain-correlation/
 │       ├── README.md
 │       ├── role-a-console-test/
+│       │   ├── AssumeRole/
+│       │   └── API-Events/
 │       ├── role-a-cli-test/
+│       │   ├── AssumeRole/
+│       │   └── API-Events/
 │       ├── role-b-console-test/
+│       │   ├── AssumeRole/
+│       │   └── API-Events/
 │       └── role-b-cli-test/
+│           ├── AssumeRole/
+│           └── API-Events/
 ├── findings/
 │   └── security-findings.md
 ├── investigation/
@@ -123,8 +131,8 @@ project-7-aws-cloud-logging-detection-investigation/
 | [Architecture](architecture/README.md) | Lab architecture overview |
 | [Investigation Runbook](investigation/investigation-runbook.md) | Repeatable CloudTrail investigation workflow |
 | [Role-Chain Correlation Investigation](investigation/role-chain-correlation.md) | Detailed extension methodology, identity analysis, access-key register, findings, and limitations |
-| [Security Findings](findings/security-findings.md) | Findings, security implications, and recommendations from the original project |
-| [Test Plan & Results](testing/test-plan-and-results.md) | Original project test objectives, observed results, and evidence mapping |
+| [Security Findings](findings/security-findings.md) | Original findings and the additional role-chain security findings |
+| [Test Plan & Results](testing/test-plan-and-results.md) | All nine documented test activities, their results, and evidence mapping |
 
 ## Key Outcomes
 
